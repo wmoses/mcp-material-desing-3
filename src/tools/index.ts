@@ -146,6 +146,52 @@ export async function setupTools(): Promise<Tool[]> {
       },
     },
     {
+      name: 'generate_kpi',
+      description: 'Generate a KPI widget (HTML + CSS + optional sparkline)',
+      inputSchema: {
+        type: 'object',
+        properties: {
+          title: { type: 'string' },
+          value: { type: ['string', 'number'] },
+          delta: { type: 'number' },
+          series: { type: 'array', items: { type: 'number' } },
+          unit: { type: 'string' },
+          precision: { type: 'number' },
+        },
+        required: ['value'],
+      },
+    },
+    {
+      name: 'generate_chart',
+      description: 'Produce a Chart.js configuration and an embeddable snippet',
+      inputSchema: {
+        type: 'object',
+        properties: {
+          chartType: { type: 'string', enum: ['line', 'bar', 'pie'] },
+          labels: { type: 'array', items: { type: 'string' } },
+          datasets: { type: 'array', items: { type: 'object' } },
+          width: { type: 'number' },
+          height: { type: 'number' },
+          id: { type: 'string' },
+        },
+        required: [],
+      },
+    },
+    {
+      name: 'create_dashboard_layout',
+      description: 'Generate a dashboard grid layout with provided components',
+      inputSchema: {
+        type: 'object',
+        properties: {
+          title: { type: 'string' },
+          columns: { type: 'number' },
+          gap: { type: 'string' },
+          components: { type: 'array', items: { type: 'object' } },
+        },
+        required: [],
+      },
+    },
+    {
       name: 'get_component_info',
       description: 'Get detailed information about a specific component',
       inputSchema: {

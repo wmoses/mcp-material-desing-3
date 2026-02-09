@@ -90,6 +90,65 @@ async function testCreateLayout() {
   }
 }
 
+async function testGenerateKPI() {
+  console.log('\n🧪 Testing generate_kpi...');
+
+  const result = await executeToolCall('generate_kpi', {
+    title: 'Monthly MRR',
+    value: 124500,
+    delta: 3.5,
+    series: [100,120,110,130,125,124.5],
+    unit: '$',
+    precision: 0
+  });
+
+  console.log('✅ KPI generation result:', result.success);
+  if (result.success) {
+    console.log('📝 HTML length:', result.data.html.length);
+  } else {
+    console.log('❌ Error:', result.message);
+  }
+}
+
+async function testGenerateChart() {
+  console.log('\n🧪 Testing generate_chart...');
+
+  const result = await executeToolCall('generate_chart', {
+    chartType: 'line',
+    labels: ['Jan','Feb','Mar','Apr','May'],
+    datasets: [{ label: 'Revenue', data: [10,20,15,30,40] }],
+    id: 'test-chart'
+  });
+
+  console.log('✅ Chart generation result:', result.success);
+  if (result.success) {
+    console.log('📝 HTML snippet length:', result.data.html.length);
+  } else {
+    console.log('❌ Error:', result.message);
+  }
+}
+
+async function testCreateDashboardLayout() {
+  console.log('\n🧪 Testing create_dashboard_layout...');
+
+  const result = await executeToolCall('create_dashboard_layout', {
+    title: 'Executive Dashboard',
+    columns: 3,
+    components: [
+      { type: 'kpi', html: '<div>KPI A</div>' },
+      { type: 'chart', html: '<div>Chart A</div>' },
+      { type: 'kpi', html: '<div>KPI B</div>' }
+    ]
+  });
+
+  console.log('✅ Dashboard layout result:', result.success);
+  if (result.success) {
+    console.log('📝 HTML length:', result.data.html.length);
+  } else {
+    console.log('❌ Error:', result.message);
+  }
+}
+
 async function testGetVersion() {
   console.log('\n🧪 Testing get_version...');
   
@@ -114,6 +173,9 @@ async function runAllTests() {
     await testSearchIcons();
     await testGetComponentInfo();
     await testCreateLayout();
+    await testGenerateKPI();
+    await testGenerateChart();
+    await testCreateDashboardLayout();
     await testGetVersion();
     
     console.log('\n🎉 All tests completed!');

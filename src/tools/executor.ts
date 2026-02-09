@@ -2,11 +2,14 @@
  * Tool execution logic
  */
 
-import { GenerateComponentSchema, ThemeGenerationSchema, IconSearchSchema, LayoutGenerationSchema } from '../types/index.js';
+import { GenerateComponentSchema, ThemeGenerationSchema, IconSearchSchema, LayoutGenerationSchema, KPISchema, ChartSchema, DashboardLayoutSchema } from '../types/index.js';
 import { generateModularComponent } from './modular-generator.js';
 import { generateTheme } from './theme-generator.js';
 import { searchIcons } from './icon-search.js';
 import { createLayout } from './layout-generator.js';
+import { generateKPI } from './generate-kpi.js';
+import { generateChart } from './generate-chart.js';
+import { createDashboardLayout } from './create-dashboard-layout.js';
 import { getComponentInfo } from './component-info.js';
 import { getVersion } from './version.js';
 import { logger } from '../utils/logger.js';
@@ -34,8 +37,21 @@ export async function executeToolCall(name: string, args: any): Promise<ToolResu
 
       case 'create_layout': {
         const options = LayoutGenerationSchema.parse(args);
-        return await createLayout(options);
+        return await createLayout(options);      }
+
+      case 'generate_kpi': {
+        const options = KPISchema.parse(args);
+        return await generateKPI(options);
       }
+
+      case 'generate_chart': {
+        const options = ChartSchema.parse(args);
+        return await generateChart(options);
+      }
+
+      case 'create_dashboard_layout': {
+        const options = DashboardLayoutSchema.parse(args);
+        return await createDashboardLayout(options);      }
 
       case 'get_component_info': {
         const { component } = args;

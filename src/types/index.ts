@@ -112,6 +112,37 @@ export const LayoutGenerationSchema = z.object({
 
 export type LayoutGenerationOptions = z.infer<typeof LayoutGenerationSchema>;
 
+// KPI Schema
+export const KPISchema = z.object({
+  title: z.string().optional(),
+  value: z.union([z.string(), z.number()]),
+  delta: z.number().optional(),
+  series: z.array(z.number()).optional(),
+  unit: z.string().optional(),
+  precision: z.number().optional().default(0),
+});
+export type KPIOptions = z.infer<typeof KPISchema>;
+
+// Chart Schema
+export const ChartSchema = z.object({
+  chartType: z.enum(['line', 'bar', 'pie']).default('line'),
+  labels: z.array(z.string()).optional(),
+  datasets: z.array(z.object({ label: z.string().optional(), data: z.array(z.number()) })).optional(),
+  width: z.number().optional().default(600),
+  height: z.number().optional().default(320),
+  id: z.string().optional().default('chart'),
+});
+export type ChartOptions = z.infer<typeof ChartSchema>;
+
+// Dashboard Layout Schema
+export const DashboardLayoutSchema = z.object({
+  title: z.string().optional(),
+  columns: z.number().min(1).max(6).default(3),
+  gap: z.string().optional().default('1rem'),
+  components: z.array(z.object({ type: z.string(), html: z.string().optional() })).optional(),
+});
+export type DashboardLayoutOptions = z.infer<typeof DashboardLayoutSchema>;
+
 // Tool Result
 export interface ToolResult {
   success: boolean;
